@@ -1,0 +1,18 @@
+services:
+  samai:
+    build: .
+    ports: ["3000:3000"]
+    volumes: ["samai-data:/data"]
+    environment:
+      SECURE_COOKIES: "0"            # set to 1 when served over HTTPS
+      LLM_URL: "http://ollama:11434" # local pretrained model server
+      LLM_MODEL: "llama3.2:3b"
+    depends_on: [ollama]
+    restart: unless-stopped
+  ollama:                              # optional: remove this service (and LLM_URL) to run without a model
+    image: ollama/ollama:latest
+    volumes: ["ollama-models:/root/.ollama"]
+    restart: unless-stopped
+volumes:
+  samai-data:
+  ollama-models:

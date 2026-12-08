@@ -1,0 +1,322 @@
+{"prompt": "compare python and javascript", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, something i must get done: call the plumber next monday at 10am", "expected": "add task call the plumber next monday at 10am", "pred": "add task call the plumber next monday at 10am"}
+{"prompt": "pls what is the capital of australia", "expected": "NONE", "pred": "NONE"}
+{"prompt": "5 minute countdown please", "expected": "set a timer for 5 minutes", "pred": "set a timer for 5 minutes"}
+{"prompt": "pls for future reference I prefer window seats", "expected": "remember that I prefer window seats", "pred": "remember that I prefer window seats"}
+{"prompt": "hey sam pls write Arjun an email re tomorrow's meeting please send the report by Friday", "expected": "draft an email to Arjun about tomorrow's meeting saying please send the report by Friday", "pred": "draft an email to Arjun about tomorrow's meeting saying send the report by Friday"}
+{"prompt": "show whatever came into my mailbox", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "memorise this about me: the spare key is with my neighbour", "expected": "remember that the spare key is with my neighbour", "pred": "remember that the spare key is with my neighbour"}
+{"prompt": "what should i cook tonight", "expected": "NONE", "pred": "NONE"}
+{"prompt": "what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "hey sam, tell me a joke", "expected": "NONE", "pred": "NONE"}
+{"prompt": "reserve a slot for interview with Arjun tomorrow at 5pm", "expected": "schedule interview with Arjun tomorrow at 5pm", "pred": "schedule interview with Arjun tomorrow at 5pm"}
+{"prompt": "how many continents are there", "expected": "NONE", "pred": "NONE"}
+{"prompt": "anything booked tomorrow in my calendar", "expected": "what's on my calendar tomorrow", "pred": "what's on my calendar tomorrow"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "can you time 10 minutes", "expected": "set a timer for 10 minutes", "pred": "set a timer for 10 minutes"}
+{"prompt": "something i must get done: check the server logs in 2 hours please", "expected": "add task check the server logs in 2 hours", "pred": "add task check the server logs in 2 hours"}
+{"prompt": "cross reply to the landlord off my list", "expected": "mark reply to the landlord as done", "pred": "delete task reply to the landlord"}
+{"prompt": "can you open up github please", "expected": "open github", "pred": "open github"}
+{"prompt": "5 minute countdown please", "expected": "set a timer for 5 minutes", "pred": "set a timer for 5 minutes"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "which tasks have i not finished please", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "place a call to Meera", "expected": "call Meera", "pred": "call Meera"}
+{"prompt": "something i must get done: water the plants in 2 hours", "expected": "add task water the plants in 2 hours", "pred": "add task water the plants in 2 hours"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "hey sam, switch me over to whatsapp", "expected": "open whatsapp", "pred": "switch task WhatsApp"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "make a note to buzz me on saturday at 11am about this: submit the expense report", "expected": "remind me to submit the expense report on saturday at 11am", "pred": "note: submit the expense report on saturday at 11am"}
+{"prompt": "overview of my day please", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "overview of my day please", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "switch me over to github", "expected": "open github", "pred": "open github"}
+{"prompt": "how do i stay motivated", "expected": "NONE", "pred": "NONE"}
+{"prompt": "add to my notebook ideas for the demo video", "expected": "note: ideas for the demo video", "pred": "note: ideas for the demo video"}
+{"prompt": "connect me with Neha by phone", "expected": "call Neha", "pred": "call Neha"}
+{"prompt": "return the library books - all done please", "expected": "mark return the library books as done", "pred": "mark return the library books as done"}
+{"prompt": "why do cats purr", "expected": "NONE", "pred": "NONE"}
+{"prompt": "recommend a good book on habits", "expected": "NONE", "pred": "NONE"}
+{"prompt": "rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "why is the sky blue", "expected": "NONE", "pred": "NONE"}
+{"prompt": "add to my notebook: read the paper on retrieval", "expected": "note: read the paper on retrieval", "pred": "note: read the paper on retrieval"}
+{"prompt": "pls who was the first person on the moon", "expected": "NONE", "pred": "NONE"}
+{"prompt": "shout at me in 30 minutes to schedule the car service", "expected": "remind me to schedule the car service in 30 minutes", "pred": "remind me to schedule the car service in 30 minutes"}
+{"prompt": "how do i stay motivated", "expected": "NONE", "pred": "NONE"}
+{"prompt": "my calendar needs call with Ananya tomorrow morning", "expected": "schedule call with Ananya tomorrow morning", "pred": "schedule call with Ananya tomorrow morning"}
+{"prompt": "how do i stay motivated", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls i want to talk to Raj, make the call", "expected": "call Raj", "pred": "call Raj"}
+{"prompt": "who wrote hamlet", "expected": "NONE", "pred": "NONE"}
+{"prompt": "explain how vaccines work", "expected": "NONE", "pred": "NONE"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "10 minute countdown please", "expected": "set a timer for 10 minutes", "pred": "set a timer for 10 minutes"}
+{"prompt": "memorise this about me: the spare key is with my neighbour", "expected": "remember that the spare key is with my neighbour", "pred": "remember that the spare key is with my neighbour"}
+{"prompt": "hey sam, run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "10 minute countdown please", "expected": "set a timer for 10 minutes", "pred": "set a timer for 10 minutes"}
+{"prompt": "could you prompt me to write the project summary in 30 minutes", "expected": "remind me to write the project summary in 30 minutes", "pred": "remind me to write the project summary in 30 minutes"}
+{"prompt": "memorise this about me: the spare key is with my neighbour", "expected": "remember that the spare key is with my neighbour", "pred": "remember that the spare key is with my neighbour"}
+{"prompt": "pls connect me with Arjun by phone", "expected": "call Arjun", "pred": "call Arjun"}
+{"prompt": "scrap the pay the electricity bill task please", "expected": "delete task pay the electricity bill", "pred": "add task scrape the pay the electricity bill"}
+{"prompt": "hey sam, inform Meera via message that I will be 10 minutes late", "expected": "message Meera: I will be 10 minutes late", "pred": "message Meera: I will be 10 minutes late"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "tell me what today holds", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "take cancel the gym membership off my tasks entirely", "expected": "delete task cancel the gym membership", "pred": "delete task cancel the gym membership"}
+{"prompt": "tell me my meetings today", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "memorise this about me: my favourite tea is masala chai", "expected": "remember that my favourite tea is masala chai", "pred": "remember that my favourite tea is masala chai"}
+{"prompt": "what's 15% of 80", "expected": "NONE", "pred": "NONE"}
+{"prompt": "which tasks have i not finished please", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "quick text for Kavya, I have reviewed the document", "expected": "message Kavya: I have reviewed the document", "pred": "message Kavya: I have reviewed the document"}
+{"prompt": "track this as a task: pick up the dry cleaning in 30 minutes", "expected": "add task pick up the dry cleaning in 30 minutes", "pred": "add task pick up the dry cleaning in 30 minutes"}
+{"prompt": "how many continents are there", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls log a to do - pay the electricity bill next monday at 10am", "expected": "add task pay the electricity bill next monday at 10am", "pred": "add task pay the electricity bill next monday at 10am"}
+{"prompt": "hey sam what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "hey sam, what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "reserve a slot for project review meeting tonight", "expected": "schedule project review meeting tonight", "pred": "schedule project review meeting tonight"}
+{"prompt": "lock in team standup in 30 minutes", "expected": "schedule team standup in 30 minutes", "pred": "schedule team standup in 30 minutes"}
+{"prompt": "who wrote hamlet", "expected": "NONE", "pred": "NONE"}
+{"prompt": "i want to talk to ananya make the call", "expected": "call Ananya", "pred": "call Ananya"}
+{"prompt": "anything booked tomorrow in my calendar", "expected": "what's on my calendar tomorrow", "pred": "what's on my calendar tomorrow"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "pls log a to do - cancel the gym membership next monday at 10am", "expected": "add task cancel the gym membership next monday at 10am", "pred": "add task cancel the gym membership next monday at 10am"}
+{"prompt": "let me hear the newest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "hey sam, 45 minute countdown please", "expected": "set a timer for 45 minutes", "pred": "set a timer for 45 minutes"}
+{"prompt": "inform Meera via message that I am running behind schedule", "expected": "message Meera: I am running behind schedule", "pred": "message Meera: I am running behind schedule"}
+{"prompt": "pls inform Rohan via message that the files are ready", "expected": "message Rohan: the files are ready", "pred": "message Rohan: the files are ready"}
+{"prompt": "pls write Neha an email re the new proposal: I have reviewed the document", "expected": "draft an email to Neha about the new proposal saying I have reviewed the document", "pred": "draft an email to Neha about the new proposal saying I have reviewed the document"}
+{"prompt": "add to my notebook: compare laptop prices", "expected": "note: compare laptop prices", "pred": "add task compare laptop prices"}
+{"prompt": "whatsapp-style note to kavya: thanks for your help", "expected": "message Kavya: thanks for your help", "pred": "note: thanks for your help"}
+{"prompt": "shout at me on 5 dec at 9am to schedule the car service", "expected": "remind me to schedule the car service on 5 dec at 9am", "pred": "remind me to schedule the car service on 5 dec at 9am"}
+{"prompt": "for future reference my sister's birthday is 12 March", "expected": "remember that my sister's birthday is 12 March", "pred": "remember that my sister's birthday is 12 March"}
+{"prompt": "take order a birthday cake off my tasks entirely", "expected": "delete task order a birthday cake", "pred": "delete task order a birthday cake"}
+{"prompt": "pls can you open up whatsapp", "expected": "open whatsapp", "pred": "open whatsapp"}
+{"prompt": "memorise this about me my gym day is Wednesday", "expected": "remember that my gym day is Wednesday", "pred": "remember that I my gym day is Wednesday"}
+{"prompt": "my calendar needs project review meeting on 5 dec at 9am please", "expected": "schedule project review meeting on 5 dec at 9am", "pred": "schedule project review meeting on 5 dec at 9am"}
+{"prompt": "rewrite this sentence to sound polite: give me the file", "expected": "NONE", "pred": "NONE"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "hey sam rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "memorise this about me: my favourite tea is masala chai", "expected": "remember that my favourite tea is masala chai", "pred": "remember that my favourite tea is masala chai"}
+{"prompt": "pls cross back up my laptop off my list", "expected": "mark back up my laptop as done", "pred": "delete task back up my laptop"}
+{"prompt": "translate hello into french", "expected": "NONE", "pred": "NONE"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "tell me what today holds", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "hey sam, take book flight tickets off my tasks entirely", "expected": "delete task book flight tickets", "pred": "delete task book flight tickets"}
+{"prompt": "could you prompt me to call the plumber tomorrow at 5pm", "expected": "remind me to call the plumber tomorrow at 5pm", "pred": "remind me to call the plumber tomorrow at 5pm"}
+{"prompt": "could you prompt me to call the plumber in 30 minutes", "expected": "remind me to call the plumber in 30 minutes", "pred": "remind me to call the plumber in 30 minutes"}
+{"prompt": "what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "something i must get done: update my resume tomorrow evening", "expected": "add task update my resume tomorrow evening", "pred": "add task update my resume tomorrow evening"}
+{"prompt": "translate hello into french", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, cross back up my laptop off my list", "expected": "mark back up my laptop as done", "pred": "delete task back up my laptop"}
+{"prompt": "tell me my meetings tomorrow", "expected": "what's on my calendar tomorrow", "pred": "what's on my calendar tomorrow"}
+{"prompt": "describe how compound interest works", "expected": "NONE", "pred": "NONE"}
+{"prompt": "inform neha via message that the files are ready", "expected": "message Neha: the files are ready", "pred": "message Neha: the files are ready"}
+{"prompt": "hey sam, add to my notebook: compare laptop prices", "expected": "note: compare laptop prices", "pred": "add task compare laptop prices"}
+{"prompt": "what is the capital of australia", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam whatsapp-style note to Arjun I am running behind schedule", "expected": "message Arjun: I am running behind schedule", "pred": "note: I am running behind schedule"}
+{"prompt": "let me hear the newest email please", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "what is the capital of australia", "expected": "NONE", "pred": "NONE"}
+{"prompt": "inform Ananya via message that please send the report by Friday", "expected": "message Ananya: please send the report by Friday", "pred": "message Ananya: please send the report by Friday"}
+{"prompt": "rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "how does a transformer model work", "expected": "NONE", "pred": "NONE"}
+{"prompt": "i want to talk to Meera, make the call", "expected": "call Meera", "pred": "call Meera"}
+{"prompt": "what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "hey sam, take prepare slides for the demo off my tasks entirely", "expected": "delete task prepare slides for the demo", "pred": "delete task prepare slides for the demo"}
+{"prompt": "pls cross pick up the dry cleaning off my list", "expected": "mark pick up the dry cleaning as done", "pred": "add task pick up the dry cleaning"}
+{"prompt": "translate hello into french", "expected": "NONE", "pred": "NONE"}
+{"prompt": "lock in doctor appointment in 30 minutes", "expected": "schedule doctor appointment in 30 minutes", "pred": "schedule doctor appointment in 30 minutes"}
+{"prompt": "place a call to Meera", "expected": "call Meera", "pred": "call Meera"}
+{"prompt": "anything booked today in my calendar", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "add to my notebook: compare laptop prices", "expected": "note: compare laptop prices", "pred": "add task compare laptop prices"}
+{"prompt": "cross schedule the car service off my list", "expected": "mark schedule the car service as done", "pred": "delete task schedule the car service"}
+{"prompt": "add to my notebook read the paper on retrieval", "expected": "note: read the paper on retrieval", "pred": "add task note: read the paper on retrieval"}
+{"prompt": "memorise this about me: my sister's birthday is 12 March", "expected": "remember that my sister's birthday is 12 March", "pred": "remember that my sister's birthday is 12 March"}
+{"prompt": "can you open up youtube", "expected": "open youtube", "pred": "open youtube"}
+{"prompt": "tell me what today holds", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "show whatever came into my mailbox", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "quick text for Neha, thanks for your help", "expected": "message Neha: thanks for your help", "pred": "message Neha: thanks for your help"}
+{"prompt": "which tasks have i not finished", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "what should i cook tonight", "expected": "NONE", "pred": "NONE"}
+{"prompt": "explain recursion simply", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "why do cats purr", "expected": "NONE", "pred": "NONE"}
+{"prompt": "make a note to buzz me tonight about this: renew my passport", "expected": "remind me to renew my passport tonight", "pred": "note: renew my passport tonight"}
+{"prompt": "what is photosynthesis", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "show whatever came into my mailbox", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "call the plumber - all done", "expected": "mark call the plumber as done", "pred": "mark call the plumber as done"}
+{"prompt": "10 minute countdown please", "expected": "set a timer for 10 minutes", "pred": "set a timer for 10 minutes"}
+{"prompt": "missed any calls today", "expected": "any missed calls", "pred": "any missed calls today"}
+{"prompt": "make a note to buzz me tonight about this: buy groceries", "expected": "remind me to buy groceries tonight", "pred": "note: buy groceries tonight"}
+{"prompt": "make a note to buzz me tomorrow at 5pm about this: renew my passport", "expected": "remind me to renew my passport tomorrow at 5pm", "pred": "note: renew my passport tomorrow at 5pm"}
+{"prompt": "let me hear the newest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "place a call to neha", "expected": "call Neha", "pred": "call Neha"}
+{"prompt": "pls what's 15% of 80", "expected": "NONE", "pred": "NONE"}
+{"prompt": "scribble compare laptop prices into my notes", "expected": "note: compare laptop prices", "pred": "note: compare laptop prices"}
+{"prompt": "rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "tell me my meetings today", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "what is the capital of australia", "expected": "NONE", "pred": "NONE"}
+{"prompt": "what is the meaning of life", "expected": "NONE", "pred": "NONE"}
+{"prompt": "scribble read the paper on retrieval into my notes", "expected": "note: read the paper on retrieval", "pred": "note: read the paper on retrieval"}
+{"prompt": "5 minute countdown please", "expected": "set a timer for 5 minutes", "pred": "set a timer for 5 minutes"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "pls pls write Meera an email re the client feedback I am running behind schedule", "expected": "draft an email to Meera about the client feedback saying I am running behind schedule", "pred": "draft an email to Meera about the client feedback saying I am running behind schedule"}
+{"prompt": "scrap the back up my laptop task", "expected": "delete task back up my laptop", "pred": "add task back up my laptop"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "hey sam rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "what should i cook tonight", "expected": "NONE", "pred": "NONE"}
+{"prompt": "take send the invoice to the client off my tasks entirely", "expected": "delete task send the invoice to the client", "pred": "delete task send the invoice to the client"}
+{"prompt": "take call the plumber off my tasks entirely", "expected": "delete task call the plumber", "pred": "delete task call the plumber"}
+{"prompt": "can you open up github", "expected": "open github", "pred": "open github"}
+{"prompt": "cross pick up the dry cleaning off my list", "expected": "mark pick up the dry cleaning as done", "pred": "add task pick up the dry cleaning"}
+{"prompt": "could you put together an email to Arjun about the invoice letting them know the files are ready please", "expected": "draft an email to Arjun about the invoice saying the files are ready", "pred": "draft an email to Arjun about the invoice letting them know the files are ready"}
+{"prompt": "tell me my meetings this week", "expected": "what's on my calendar this week", "pred": "what's on my calendar this week"}
+{"prompt": "let me hear the newest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "could you put together an email to raj about the invoice letting them know let us meet at 4", "expected": "draft an email to Raj about the invoice saying let us meet at 4", "pred": "draft an email to Raj about the invoice saying let us meet at 4"}
+{"prompt": "show whatever came into my mailbox", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "pls let me hear the newest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "hey sam, write a poem about rain", "expected": "NONE", "pred": "NONE"}
+{"prompt": "let me hear the newest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "is it healthy to fast", "expected": "NONE", "pred": "NONE"}
+{"prompt": "what should i cook tonight", "expected": "NONE", "pred": "NONE"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "suggest a name for my dog", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, anything booked today in my calendar", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "pls log a to do - pick up the dry cleaning on saturday at 11am", "expected": "add task pick up the dry cleaning on saturday at 11am", "pred": "add task pick up the dry cleaning on saturday at 11am"}
+{"prompt": "pick up the dry cleaning - all done", "expected": "mark pick up the dry cleaning as done", "pred": "mark pick up the dry cleaning as done"}
+{"prompt": "hey sam, suggest a name for my dog", "expected": "NONE", "pred": "NONE"}
+{"prompt": "reserve a slot for call with vikram tomorrow at 5pm", "expected": "schedule call with Vikram tomorrow at 5pm", "pred": "schedule call with Vikram tomorrow at 5pm"}
+{"prompt": "hey sam, why do cats purr", "expected": "NONE", "pred": "NONE"}
+{"prompt": "15 minute countdown please", "expected": "set a timer for 15 minutes", "pred": "set a timer for 15 minutes"}
+{"prompt": "track this as a task: reply to the landlord in 30 minutes", "expected": "add task reply to the landlord in 30 minutes", "pred": "add task reply to the landlord in 30 minutes"}
+{"prompt": "hey sam, tell me my meetings tomorrow", "expected": "what's on my calendar tomorrow", "pred": "what's on my calendar tomorrow"}
+{"prompt": "explain recursion simply", "expected": "NONE", "pred": "NONE"}
+{"prompt": "how does a transformer model work", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, which tasks have i not finished", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "take buy groceries off my tasks entirely", "expected": "delete task buy groceries", "pred": "delete task buy groceries"}
+{"prompt": "hey sam inform Vikram via message that I am running behind schedule", "expected": "message Vikram: I am running behind schedule", "pred": "message Vikram: I am running behind schedule"}
+{"prompt": "pls could you put together an email to Sara about the Q3 report letting them know I have reviewed the document", "expected": "draft an email to Sara about the Q3 report saying I have reviewed the document", "pred": "draft an email to Sara about the Q3 report saying I have reviewed the document"}
+{"prompt": "could you prompt me to cancel the gym membership tomorrow morning", "expected": "remind me to cancel the gym membership tomorrow morning", "pred": "remind me to cancel the gym membership tomorrow morning"}
+{"prompt": "which tasks have i not finished", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "pls lock in call with Neha tonight", "expected": "schedule call with Neha tonight", "pred": "schedule call with Neha tonight"}
+{"prompt": "make a note to buzz me tomorrow evening about this check the server logs", "expected": "remind me to check the server logs tomorrow evening", "pred": "note: buzz me tomorrow evening about this check the server logs"}
+{"prompt": "call the plumber - all done please", "expected": "mark call the plumber as done", "pred": "mark call the plumber as done"}
+{"prompt": "hey sam, memorise this about me: I am allergic-free but dislike mushrooms", "expected": "remember that I am allergic-free but dislike mushrooms", "pred": "remember that I am allergic-free but dislike mushrooms"}
+{"prompt": "pls 5 minute countdown please", "expected": "set a timer for 5 minutes", "pred": "set a timer for 5 minutes"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "scrap the send the invoice to the client task", "expected": "delete task send the invoice to the client", "pred": "add task send the invoice to the client"}
+{"prompt": "lock in interview with Sara tonight", "expected": "schedule interview with Sara tonight", "pred": "schedule interview with Sara tonight"}
+{"prompt": "inform Kavya via message that I am running behind schedule please", "expected": "message Kavya: I am running behind schedule", "pred": "message Kavya: I am running behind schedule"}
+{"prompt": "reserve a slot for team standup tomorrow morning", "expected": "schedule team standup tomorrow morning", "pred": "schedule team standup tomorrow morning"}
+{"prompt": "can you open up gmail", "expected": "open gmail", "pred": "open gmail"}
+{"prompt": "add to my notebook compare laptop prices", "expected": "note: compare laptop prices", "pred": "add task compare laptop prices"}
+{"prompt": "hey sam, could you prompt me to renew my passport tomorrow at 5pm", "expected": "remind me to renew my passport tomorrow at 5pm", "pred": "remind me to renew my passport tomorrow at 5pm"}
+{"prompt": "get an email ready for Raj on tomorrow's meeting saying I am running behind schedule", "expected": "draft an email to Raj about tomorrow's meeting saying I am running behind schedule", "pred": "draft an email to Raj about tomorrow's meeting saying I am running behind schedule"}
+{"prompt": "reserve a slot for interview with Rohan tomorrow morning", "expected": "schedule interview with Rohan tomorrow morning", "pred": "schedule interview with Rohan tomorrow morning"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "hey sam, switch me over to maps", "expected": "open maps", "pred": "add task switch me over to maps"}
+{"prompt": "inbox status please please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "get an email ready for Kavya on tomorrow's meeting saying let us meet at 4", "expected": "draft an email to Kavya about tomorrow's meeting saying let us meet at 4", "pred": "draft an email to Kavya about tomorrow's meeting saying let us meet at 4"}
+{"prompt": "45 minute countdown please", "expected": "set a timer for 45 minutes", "pred": "set a timer for 45 minutes"}
+{"prompt": "for future reference my sister's birthday is 12 March", "expected": "remember that my sister's birthday is 12 March", "pred": "remember that my sister's birthday is 12 March"}
+{"prompt": "make a note to buzz me tonight about this: cancel the gym membership please", "expected": "remind me to cancel the gym membership tonight", "pred": "note: cancel the gym membership tonight"}
+{"prompt": "pls has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "lock in lunch with Sara on friday at 3pm please", "expected": "schedule lunch with Sara on friday at 3pm", "pred": "schedule lunch with Sara on friday at 3pm"}
+{"prompt": "send the invoice to the client - all done", "expected": "mark send the invoice to the client as done", "pred": "mark send the invoice to the client as done"}
+{"prompt": "can you open up whatsapp", "expected": "open whatsapp", "pred": "open whatsapp"}
+{"prompt": "hey sam can you open up github", "expected": "open github", "pred": "open github"}
+{"prompt": "take cancel the gym membership off my tasks entirely", "expected": "delete task cancel the gym membership", "pred": "delete task cancel the gym membership"}
+{"prompt": "pls inbox status please", "expected": "check my emails", "pred": "message Status"}
+{"prompt": "recommend a good book on habits please", "expected": "NONE", "pred": "NONE"}
+{"prompt": "missed any calls today", "expected": "any missed calls", "pred": "any missed calls today"}
+{"prompt": "track this as a task: buy groceries on 5 dec at 9am", "expected": "add task buy groceries on 5 dec at 9am", "pred": "add task buy groceries on 5 dec at 9am"}
+{"prompt": "switch me over to whatsapp", "expected": "open whatsapp", "pred": "open whatsapp"}
+{"prompt": "hey sam, tell me my meetings this week", "expected": "what's on my calendar this week", "pred": "what's on my calendar this week"}
+{"prompt": "can you time 5 minutes", "expected": "set a timer for 5 minutes", "pred": "set a timer for 5 minutes"}
+{"prompt": "what's 15% of 80", "expected": "NONE", "pred": "NONE"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "explain recursion simply", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, how does a transformer model work", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, something i must get done: cancel the gym membership tomorrow at 5pm", "expected": "add task cancel the gym membership tomorrow at 5pm", "pred": "add task cancel the gym membership tomorrow at 5pm"}
+{"prompt": "what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "scribble try the new cafe near the office into my notes", "expected": "note: try the new cafe near the office", "pred": "note: try the new cafe near the office"}
+{"prompt": "take update my resume off my tasks entirely please", "expected": "delete task update my resume", "pred": "delete task update my resume"}
+{"prompt": "hey sam, has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "open the freshest email please", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "hey sam, has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "lock in doctor appointment tomorrow morning", "expected": "schedule doctor appointment tomorrow morning", "pred": "schedule doctor appointment tomorrow morning"}
+{"prompt": "scribble ask about the lease renewal into my notes", "expected": "note: ask about the lease renewal", "pred": "note: ask about the lease renewal"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "scribble try the new cafe near the office into my notes", "expected": "note: try the new cafe near the office", "pred": "note: try the new cafe near the office"}
+{"prompt": "what is photosynthesis", "expected": "NONE", "pred": "NONE"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "pls which tasks have i not finished", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "overview of my day please", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "which tasks have i not finished please", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "can you time 20 minutes", "expected": "set a timer for 20 minutes", "pred": "set a timer for 20 minutes"}
+{"prompt": "what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "memorise this about me: I prefer window seats", "expected": "remember that I prefer window seats", "pred": "remember that I prefer window seats"}
+{"prompt": "what is the capital of australia", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls write Ananya an email re tomorrow's meeting: I am running behind schedule", "expected": "draft an email to Ananya about tomorrow's meeting saying I am running behind schedule", "pred": "draft an email to Ananya about tomorrow's meeting saying I am running behind schedule"}
+{"prompt": "take water the plants off my tasks entirely", "expected": "delete task water the plants", "pred": "delete task water the plants"}
+{"prompt": "which tasks have i not finished", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "run me through everything happening today", "expected": "summarize today", "pred": "summarize today"}
+{"prompt": "describe how compound interest works", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam anything booked this week in my calendar", "expected": "what's on my calendar this week", "pred": "what's on my calendar this week"}
+{"prompt": "lock in team standup in 30 minutes please", "expected": "schedule team standup in 30 minutes", "pred": "schedule team standup in 30 minutes"}
+{"prompt": "what is inflation", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls i want to talk to Rohan, make the call", "expected": "call Rohan", "pred": "call Rohan"}
+{"prompt": "get an email ready for Ananya on the invoice saying please send the report by Friday", "expected": "draft an email to Ananya about the invoice saying please send the report by Friday", "pred": "draft an email to Ananya about the invoice saying please send the report by Friday"}
+{"prompt": "i want to talk to Rohan make the call please", "expected": "call Rohan", "pred": "call Rohan"}
+{"prompt": "cancel the gym membership - all done", "expected": "mark cancel the gym membership as done", "pred": "delete task gym membership"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "connect me with Kavya by phone", "expected": "call Kavya", "pred": "call Kavya"}
+{"prompt": "anything booked this week in my calendar", "expected": "what's on my calendar this week", "pred": "what's on my calendar this week"}
+{"prompt": "anything booked today in my calendar", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "what remains on my todo list", "expected": "show my tasks", "pred": "show my tasks"}
+{"prompt": "switch me over to github", "expected": "open github", "pred": "open github"}
+{"prompt": "anything booked today in my calendar please", "expected": "what's on my calendar today", "pred": "what's on my calendar today"}
+{"prompt": "has someone tried to phone me", "expected": "any missed calls", "pred": "any missed calls"}
+{"prompt": "pls what should i expect tomorrow overall", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "inform Priya via message that please send the report by Friday", "expected": "message Priya: please send the report by Friday", "pred": "message Priya: please send the report by Friday"}
+{"prompt": "switch me over to whatsapp", "expected": "open whatsapp", "pred": "open whatsapp"}
+{"prompt": "pls place a call to Priya", "expected": "call Priya", "pred": "schedule call to Priya"}
+{"prompt": "how do i stay motivated", "expected": "NONE", "pred": "NONE"}
+{"prompt": "hey sam, for future reference I am allergic-free but dislike mushrooms", "expected": "remember that I am allergic-free but dislike mushrooms", "pred": "remember that I am allergic-free but dislike mushrooms"}
+{"prompt": "missed any calls today", "expected": "any missed calls", "pred": "any missed calls today"}
+{"prompt": "inform Kavya via message that I will be 10 minutes late", "expected": "message Kavya: I will be 10 minutes late", "pred": "message Kavya: I will be 10 minutes late"}
+{"prompt": "can you open up gmail", "expected": "open gmail", "pred": "open gmail"}
+{"prompt": "hey sam, open the freshest email", "expected": "read my latest email", "pred": "open latest email"}
+{"prompt": "pls can you time 15 minutes", "expected": "set a timer for 15 minutes", "pred": "set a timer for 15 minutes"}
+{"prompt": "open the freshest email", "expected": "read my latest email", "pred": "read my latest email"}
+{"prompt": "something i must get done: call the plumber tomorrow evening please", "expected": "add task call the plumber tomorrow evening", "pred": "add task call the plumber tomorrow evening"}
+{"prompt": "could you prompt me to submit the expense report in 2 hours", "expected": "remind me to submit the expense report in 2 hours", "pred": "remind me to submit the expense report in 2 hours"}
+{"prompt": "what is photosynthesis", "expected": "NONE", "pred": "NONE"}
+{"prompt": "finish the quarterly review - all done", "expected": "mark finish the quarterly review as done", "pred": "mark finish the quarterly review as done"}
+{"prompt": "update my resume - all done", "expected": "mark update my resume as done", "pred": "mark update my resume as done"}
+{"prompt": "quick text for Arjun, I have reviewed the document", "expected": "message Arjun: I have reviewed the document", "pred": "message Arjun: I have reviewed the document"}
+{"prompt": "what is inflation", "expected": "NONE", "pred": "NONE"}
+{"prompt": "inbox status please", "expected": "check my emails", "pred": "check my emails"}
+{"prompt": "pls write Ananya an email re the Q3 report: let us meet at 4", "expected": "draft an email to Ananya about the Q3 report saying let us meet at 4", "pred": "draft an email to Ananya about the Q3 report saying let us meet at 4"}
+{"prompt": "something i must get done: schedule the car service on 5 dec at 9am", "expected": "add task schedule the car service on 5 dec at 9am", "pred": "add task schedule the car service on 5 dec at 9am"}
+{"prompt": "for future reference my sister's birthday is 12 March", "expected": "remember that my sister's birthday is 12 March", "pred": "remember that my sister's birthday is 12 March"}
+{"prompt": "scribble ideas for the demo video into my notes", "expected": "note: ideas for the demo video", "pred": "note: ideas for the demo video"}
+{"prompt": "add to my notebook: ask about the lease renewal", "expected": "note: ask about the lease renewal", "pred": "add task ask about the lease renewal"}
+{"prompt": "how many continents are there", "expected": "NONE", "pred": "NONE"}
+{"prompt": "place a call to Neha please", "expected": "call Neha", "pred": "call Neha"}
+{"prompt": "explain recursion simply", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls scrap the pick up the dry cleaning task", "expected": "delete task pick up the dry cleaning", "pred": "delete task pick up the dry cleaning"}
+{"prompt": "pls write Sara an email re the new proposal I am running behind schedule", "expected": "draft an email to Sara about the new proposal saying I am running behind schedule", "pred": "draft an email to Sara about the new proposal saying I am running behind schedule"}
+{"prompt": "pls write Ananya an email re the invoice: I am running behind schedule", "expected": "draft an email to Ananya about the invoice saying I am running behind schedule", "pred": "draft an email to Ananya about the invoice saying I am running behind schedule"}
+{"prompt": "connect me with Meera by phone please", "expected": "call Meera", "pred": "call Meera"}
+{"prompt": "what should i expect tomorrow overall please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "rewrite this sentence to sound polite: give me the file please", "expected": "NONE", "pred": "NONE"}
+{"prompt": "pls rundown of tomorrow please", "expected": "summarize tomorrow", "pred": "summarize tomorrow"}
+{"prompt": "get an email ready for Raj on dinner plans saying let us meet at 4", "expected": "draft an email to Raj about dinner plans saying let us meet at 4", "pred": "draft an email to Raj about dinner plans saying let us meet at 4"}
+{"prompt": "track this as a task: finish the quarterly review next monday at 10am", "expected": "add task finish the quarterly review next monday at 10am", "pred": "add task finish the quarterly review next monday at 10am"}
+{"prompt": "convert 10 miles to km", "expected": "NONE", "pred": "NONE"}

@@ -1,0 +1,10 @@
+{
+  "name": "SamAI",
+  "short_name": "SamAI",
+  "description": "Your self-hosted personal assistant",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f6f3ee",
+  "theme_color": "#0f6e66",
+  "icons": [{ "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

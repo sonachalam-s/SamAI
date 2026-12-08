@@ -1,0 +1,17 @@
+[Unit]
+Description=SamAI web app
+After=network.target samai-model.service
+
+[Service]
+User=samai
+WorkingDirectory=@APP@
+Environment=PORT=3000 HOST=127.0.0.1
+ExecStart=/usr/bin/node server.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=@APP@/data
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,10 @@
+{
+  "name": "samai",
+  "version": "1.0.0",
+  "description": "SamAI - self-hosted personal assistant (no external AI API)",
+  "main": "server.js",
+  "scripts": { "start": "node server.js", "test": "node test/engine.test.js && node test/audit.test.js && node test/api.test.js && node test/llm.test.js && node test/web.test.js && node test/mailcheck.test.js && node test/imap.test.js" },
+  "engines": { "node": ">=18" },
+  "license": "MIT",
+  "private": true
+}
