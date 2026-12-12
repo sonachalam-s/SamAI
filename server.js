@@ -256,6 +256,7 @@ async function api(req, res, url) {
     const Web = require('./lib/web'), Live = require('./lib/live'), Tl = require('./lib/tools');
     const probe = async (name, fn) => { const t0 = Date.now(); try { const r = await fn(); return [name, { ok: !!(Array.isArray(r) ? r.length : r), results: Array.isArray(r) ? r.length : r ? 1 : 0, ms: Date.now() - t0 }]; } catch (e) { return [name, { ok: false, error: String(e.message || e).slice(0, 80), ms: Date.now() - t0 }]; } };
     const rows = await Promise.all([
+      probe('search_service_key', () => Web.apiSearch('current gold price')),
       probe('search_bing', () => Web.bingSearch('current gold price', Tl.safeFetch)),
       probe('search_duckduckgo', () => Web.webSearch('current gold price', async (u, o) => { if (!/duckduckgo/.test(u)) throw new Error('skip'); return Tl.safeFetch(u, o); })),
       probe('news_google', () => Web.googleNews('india', Tl.safeFetch)),
@@ -263,7 +264,7 @@ async function api(req, res, url) {
       probe('wikipedia', () => Web.article('frontend development')),
       probe('live_gold_price', () => Live.quote('gold price today'))
     ]);
-    return send(res, 200, Object.fromEntries(rows));
+    return send(res, 200, { build: { commit: String(process.env.RENDER_GIT_COMMIT || 'unknown').slice(0, 7), node: process.version, searchKey: Web.keyed() || 'none' }, ...Object.fromEntries(rows) });
   }
   if (p === '/api/oauth/providers' && M === 'GET') return send(res, 200, (() => { const o = oauth.config(), r = {}; for (const k of Object.keys(oauth.BASE)) r[k] = !!o[k]; r.open = openSignup(); return r; })());
   if (p === '/api/oauth/start' && M === 'GET') {

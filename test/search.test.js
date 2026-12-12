@@ -27,7 +27,7 @@ Tl.safeFetch = async (url, o = {}) => {
   if (h === 'open.er-api.com') return { url, type: 'application/json', text: JSON.stringify({ rates: { INR: 90, USD: 1, EUR: 0.9 } }) };
   if (h === 'api.coingecko.com') return { url, type: 'application/json', text: JSON.stringify({ bitcoin: { usd: 99000, inr: 8900000, usd_24h_change: -2.5 } }) };
   if (h === 'en.wikipedia.org' && u.pathname === '/w/api.php') {
-    if (u.searchParams.get('list') === 'search') return { url, type: 'application/json', text: JSON.stringify({ query: { search: world.wiki ? [{ title: 'Front-end web development' }] : [] } }) };
+    if (u.searchParams.get('list') === 'search') return { url, type: 'application/json', text: JSON.stringify({ query: { search: world.wikiHits || (world.wiki ? [{ title: 'Front-end web development' }] : []) } }) };
     return { url, type: 'application/json', text: JSON.stringify({ query: { pages: { 1: { title: 'Front-end web development', extract: WIKI } } } }) };
   }
   throw new Error('unexpected ' + url);
@@ -93,5 +93,30 @@ const clean = r => assert.ok(!/Answer from web|https?:|duckduckgo|bing|google|wi
   world = { gold: false, bing: () => bingPage([['https://example.org/gold-article', 'Gold rallies', 'Gold climbed to $4,100 an ounce on Friday.']]) };
   out = await agent.handle(ctx(), 'why is gold rising today'); assert.ok(/central bank|dollar|4,100/.test(out.reply) && !/Writing, rewriting/.test(out.reply)); ok('"why ..." questions work with no local model (answered from the web, not a "writing" message)');
   out = await agent.handle(ctx(), 'write a poem about rain'); assert.ok(/Writing, rewriting/.test(out.reply)); ok('real writing jobs still need the model');
+  // lookalike encyclopedia pages are rejected; acronyms are spelled out
+  assert.strictEqual(Web.expandTerms('what is DBMS'), 'what is database management system'); assert.strictEqual(Web.expandTerms('explain the opps in python'), 'explain the object-oriented programming in python'); assert.strictEqual(Web.expandTerms('the os is here'), 'the os is here'); ok('acronyms (DBMS, OOPs) are spelled out; ordinary words are left alone');
+  world = { wikiHits: [{ title: 'DBm', snippet: 'dBm is a unit of power level expressed using a logarithmic decibel scale' }], bing: () => bingPage([['https://example.org/dbms', 'DBMS', 'A database management system (DBMS) is software that stores, organizes and retrieves data, and controls who can access it and how it is kept consistent.']]) };
+  out = await agent.handle(ctx(), 'What is DBMS'); assert.ok(/database management system/i.test(out.reply) && !/decibel|milliwatt/i.test(out.reply), out.reply.slice(0, 400)); ok('"What is DBMS" no longer returns the dBm (decibel) article');
+  world = { wikiHits: [{ title: 'Rainbow Serpent', snippet: 'a common deity, rock python, Aboriginal' }], bing: () => bingPage([['https://example.org/oop', 'OOP in Python', 'Object-oriented programming in Python organises code into classes and objects, using encapsulation, inheritance, polymorphism and abstraction to model real things.']]) };
+  out = await agent.handle(ctx(), 'explain the opps in python'); assert.ok(/inheritance|polymorphism/i.test(out.reply) && !/Rainbow|Aboriginal/i.test(out.reply)); ok('"explain the opps in python" gives object-oriented programming, not the Rainbow Serpent');
+
+  // search services with an API key: used first, for both web results and news
+  const http = require('http'); let seen = null;
+  const mock = http.createServer((req, res) => { let b = ''; req.on('data', c => b += c); req.on('end', () => { seen = { method: req.method, url: req.url, h: req.headers, body: b }; res.setHeader('content-type', 'application/json');
+    const news = /news/.test(req.url) || /"topic":"news"/.test(b);
+    if (process.env.SERPER_API_KEY) return res.end(JSON.stringify(news ? { news: [{ title: 'Serper headline about the budget session', link: 'https://example.org/s1', snippet: 'Lawmakers debate the budget.', source: 'Example' }] } : { organic: [/budget/.test(b) ? { title: 'Budget session', link: 'https://example.org/bs', snippet: 'Lawmakers debate the budget as the session opens, with 12 bills listed for the first week.' } : { title: 'Gold today', link: 'https://example.org/g', snippet: 'Gold is trading at $4,100 an ounce today after the rate decision.' }] }));
+    if (process.env.TAVILY_API_KEY) return res.end(JSON.stringify({ results: [{ title: 'Gold today', url: 'https://example.org/g', content: 'Gold is trading at $4,100 an ounce today after the rate decision.' }] }));
+    return res.end(JSON.stringify(news ? { results: [{ title: 'Brave headline about the budget session', url: 'https://example.org/b1', description: 'Lawmakers debate the budget.', meta_url: { hostname: 'example.org' } }] } : { web: { results: [{ title: 'Gold today', url: 'https://example.org/g', description: 'Gold is trading at $4,100 an ounce today after the rate decision.' }] } })); }); });
+  await new Promise(r => mock.listen(0, '127.0.0.1', r)); const base = 'http://127.0.0.1:' + mock.address().port;
+  const clear = () => { for (const k of ['SERPER_API_KEY', 'TAVILY_API_KEY', 'BRAVE_API_KEY']) delete process.env[k]; };
+  clear(); assert.strictEqual(Web.keyed(), ''); assert.deepStrictEqual(await Web.apiSearch('x'), []); ok('no key: the search service is skipped');
+  process.env.SERPER_API_KEY = 'sk'; process.env.SERPER_URL = base; let rs = await Web.apiSearch('gold price');
+  assert.strictEqual(seen.h['x-api-key'], 'sk'); assert.ok(/\/search$/.test(seen.url) && /gold price/.test(seen.body)); assert.ok(rs[0].url === 'https://example.org/g' && /4,100/.test(rs[0].snippet)); let nw = await Web.apiSearch('budget', { news: true }); assert.ok(/\/news$/.test(seen.url) && nw[0].feed && /budget session/.test(nw[0].title)); ok('Serper: web and news results');
+  clear(); process.env.TAVILY_API_KEY = 'tk'; process.env.TAVILY_URL = base; rs = await Web.apiSearch('gold price'); assert.strictEqual(seen.h.authorization, 'Bearer tk'); assert.ok(/4,100/.test(rs[0].snippet)); ok('Tavily: results');
+  clear(); process.env.BRAVE_API_KEY = 'bk'; process.env.BRAVE_URL = base; rs = await Web.apiSearch('gold price'); assert.strictEqual(seen.h['x-subscription-token'], 'bk'); assert.ok(/4,100/.test(rs[0].snippet)); nw = await Web.apiSearch('budget', { news: true }); assert.ok(/news\/search/.test(seen.url) && nw[0].feed); ok('Brave: web and news results');
+  clear(); process.env.SERPER_API_KEY = 'sk'; process.env.SERPER_URL = base; world = { offline: true }; // every scraped source is down; only the keyed service works
+  out = await agent.handle(ctx(), 'why is gold rising today'); assert.ok(/4,100/.test(out.reply) && !/confident offline/.test(out.reply)); ok('keyed search service rescues an answer when every scraped source is blocked');
+  out = await agent.handle(ctx(), 'latest news about the budget'); assert.ok(/budget/i.test(out.reply) && /Lawmakers debate/i.test(out.reply), out.reply.slice(0, 500)); ok('keyed search service gives headlines when the feeds are blocked');
+  clear(); mock.close();
   console.log('search test passed'); process.exit(0);
 })().catch(e => { console.error('FAIL', e); process.exit(1); });

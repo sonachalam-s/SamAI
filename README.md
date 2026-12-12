@@ -205,3 +205,13 @@ To see which of these your server can reach, open `https://YOUR-SITE/api/web/che
 5. Site names and links are removed, and the reply is labelled "Answer from SamAI".
 
 "Why ...", "how do ..." and "compare ..." questions follow the same order (knowledge, then model, then web) instead of needing the model.
+
+## Search key (most reliable on cloud servers)
+
+Scraping search pages from a cloud address can be blocked at any time. For dependable web and news answers, add one search-service key to the environment. SamAI then asks that service first and falls back to the free sources if it fails:
+
+- `SERPER_API_KEY` (serper.dev), or
+- `TAVILY_API_KEY` (tavily.com), or
+- `BRAVE_API_KEY` (brave.com/search/api).
+
+Each of these has a free tier at the time of writing (check their pricing pages). `/api/web/check` shows the commit that is running, which search key is set, and which sources answered.

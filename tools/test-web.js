@@ -6,6 +6,7 @@
 const Web = require('../lib/web'), Live = require('../lib/live'), Tl = require('../lib/tools');
 const probe = async (name, fn) => { const t0 = Date.now(); try { const r = await fn(); const n = Array.isArray(r) ? r.length : r ? 1 : 0; console.log(`${n ? 'OK    ' : 'EMPTY '} ${name.padEnd(20)} ${n} result(s)  ${Date.now() - t0} ms`); } catch (e) { console.log(`FAIL   ${name.padEnd(20)} ${String(e.message || e).slice(0, 90)}`); } };
 (async () => {
+  await probe('search_service_key', () => Web.apiSearch('current gold price'));
   await probe('search_bing', () => Web.bingSearch('current gold price', Tl.safeFetch));
   await probe('search_duckduckgo', () => Web.webSearch('current gold price', async (u, o) => { if (!/duckduckgo/.test(u)) throw new Error('skip'); return Tl.safeFetch(u, o); }));
   await probe('news_google', () => Web.googleNews('india', Tl.safeFetch));
