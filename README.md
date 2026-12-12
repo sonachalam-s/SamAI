@@ -173,3 +173,35 @@ Tap the mic button and speak; your words appear in the box and are sent when you
 - Browsers only allow the microphone on **https://** or **http://localhost**. If you open SamAI by a plain `http://192.168…` address the mic is refused, so use the HTTPS address from the deploy steps.
 - Chrome and Edge send the audio to their own speech service, so voice needs an internet connection even though SamAI itself runs locally.
 - SamAI now says exactly what went wrong: microphone blocked, no microphone found, another app using it, speech service unreachable, or nothing heard.
+
+## Email codes on hosts that block SMTP (Render free plan)
+
+Some hosts, including Render's free plan, block the normal email ports, so `SMTP_*` cannot send. SamAI can send the sign-up and password-reset codes through Brevo's HTTPS API instead (free plan: about 300 emails a day):
+
+1. Create a free account at brevo.com, add your own email under **Senders**, and click the link they send you to verify it.
+2. Open **SMTP & API**, then **API keys**, and generate a key.
+3. Set `BREVO_API_KEY` (the key) and `BREVO_FROM` (the verified sender address). Remove `ALLOW_UNVERIFIED_SIGNUP` and the `SMTP_*` lines.
+4. The log shows `Email codes: ON (api.brevo.com:443 ...)`. Sign-up now needs the 6-digit code that is emailed to the address.
+
+Brevo only sends from an address you have verified, and mail from a free Gmail sender can land in spam, so tell new users to check there.
+
+## Live answers on a cloud server (search, news, prices)
+
+Search pages such as DuckDuckGo refuse requests from cloud servers (Render, etc.), so SamAI asks several sources at once and uses the first that answers:
+
+- **Web search:** Bing and DuckDuckGo, sent with a normal browser identity.
+- **News:** Google News and Bing News feeds. Set `NEWS_REGION` to a two-letter country code (default `IN`) for local headlines.
+- **Prices:** gold and silver (spot, with the rupee value per 10 g), major crypto coins, and currency rates, from free sources that need no key.
+- **Encyclopedia:** Wikipedia, used for "explain ..." questions.
+
+To see which of these your server can reach, open `https://YOUR-SITE/api/web/check` (counts only, rate limited), or run `node tools/test-web.js "gold price today"` on your own computer.
+
+## How a web answer is built
+
+1. SamAI asks Bing and DuckDuckGo (plus the news feeds for headlines) and opens the top pages.
+2. The page reader keeps only the article text: it drops menus, cookie banners, "related" boxes and footers, and uses the page's structured article text when it has one.
+3. The best two-sentence passages are picked, with time words like "today" ignored when judging relevance and no single page allowed to dominate.
+4. If the local model is on, it writes the answer from those passages, with any matching entry from the built-in knowledge as background notes. Without a model, SamAI writes a summary from the passages itself.
+5. Site names and links are removed, and the reply is labelled "Answer from SamAI".
+
+"Why ...", "how do ..." and "compare ..." questions follow the same order (knowledge, then model, then web) instead of needing the model.

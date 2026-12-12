@@ -250,6 +250,21 @@ async function api(req, res, url) {
     catch (e) { mailcheck.dropCode(email); return send(res, 502, { error: 'Could not send the code: ' + String(e.message || e).slice(0, 120) }); }
     return send(res, 200, { ok: true });
   }
+  // Which web sources can this server reach? Shows counts only (no secrets); limited so it cannot be used to hammer other sites.
+  if (p === '/api/web/check' && M === 'GET') {
+    if (limited('webcheck:' + ip, 6, 3600000)) return send(res, 429, { error: 'Too many checks. Try again later.' });
+    const Web = require('./lib/web'), Live = require('./lib/live'), Tl = require('./lib/tools');
+    const probe = async (name, fn) => { const t0 = Date.now(); try { const r = await fn(); return [name, { ok: !!(Array.isArray(r) ? r.length : r), results: Array.isArray(r) ? r.length : r ? 1 : 0, ms: Date.now() - t0 }]; } catch (e) { return [name, { ok: false, error: String(e.message || e).slice(0, 80), ms: Date.now() - t0 }]; } };
+    const rows = await Promise.all([
+      probe('search_bing', () => Web.bingSearch('current gold price', Tl.safeFetch)),
+      probe('search_duckduckgo', () => Web.webSearch('current gold price', async (u, o) => { if (!/duckduckgo/.test(u)) throw new Error('skip'); return Tl.safeFetch(u, o); })),
+      probe('news_google', () => Web.googleNews('india', Tl.safeFetch)),
+      probe('news_bing', () => Web.bingNews('india', Tl.safeFetch)),
+      probe('wikipedia', () => Web.article('frontend development')),
+      probe('live_gold_price', () => Live.quote('gold price today'))
+    ]);
+    return send(res, 200, Object.fromEntries(rows));
+  }
   if (p === '/api/oauth/providers' && M === 'GET') return send(res, 200, (() => { const o = oauth.config(), r = {}; for (const k of Object.keys(oauth.BASE)) r[k] = !!o[k]; r.open = openSignup(); return r; })());
   if (p === '/api/oauth/start' && M === 'GET') {
     if (limited('oas:' + ip, 20, 60e3)) return send(res, 429, { error: 'Too many attempts' });
@@ -543,5 +558,5 @@ const server = http.createServer(async (req, res) => {
   }
 });
 server.requestTimeout = 30000;
-if (require.main === module) server.listen(PORT, HOST, () => { console.log(`SamAI running on http://localhost:${PORT}  (data: ${DATA_DIR})`); console.log(ENV_FOUND ? '.env: loaded' : '.env: NOT FOUND next to server.js (it must be named exactly .env)'); console.log(SERVER_SMTP ? `Email codes: ON (${SERVER_SMTP.host}:${SERVER_SMTP.port} as ${SERVER_SMTP.user || 'no user'}) - test with: node tools/test-mail.js you@example.com` : 'Email codes: OFF (SMTP_HOST is not set)'); });
+if (require.main === module) server.listen(PORT, HOST, () => { console.log(`SamAI running on http://localhost:${PORT}  (data: ${DATA_DIR})`); console.log(ENV_FOUND ? '.env: loaded' : '.env: NOT FOUND next to server.js (it must be named exactly .env)'); console.log(SERVER_SMTP ? `Email codes: ON (${SERVER_SMTP.host}:${SERVER_SMTP.port} as ${SERVER_SMTP.user || 'no user'}) - test with: node tools/test-mail.js you@example.com` : 'Email codes: OFF (set BREVO_API_KEY, or SMTP_HOST)'); });
 module.exports = { server, store };
