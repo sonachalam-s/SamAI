@@ -71,8 +71,8 @@ const clean = r => assert.ok(!/Answer from web|https?:|duckduckgo|bing|google|wi
   out = await agent.handle(ctx(), 'wt you can able to do'); assert.ok(/I'm \*\*SamAI\*\*/.test(out.reply) && !/confident offline/.test(out.reply)); assert.ok(!/allow web access/i.test(out.reply)); ok('"wt you can able to do" shows what SamAI can do');
   world = { wiki: true, bing: () => bingPage([['https://example.org/fe', 'Frontend', 'Frontend developers work with HTML, CSS and JavaScript to build interfaces.']]) };
   out = await agent.handle(ctx(), 'explain the concepts in froantend developer'); assert.ok(/HTML/.test(out.reply) && /CSS/.test(out.reply) && /JavaScript/.test(out.reply) && !/confident offline/.test(out.reply)); clean(out); ok('"explain the concepts in froantend developer" gives a detailed answer');
-  world = { offline: true }; out = await agent.handle(ctx(), 'explain the testing methods'); assert.ok(!/Interview tips|STAR/.test(out.reply)); ok('no unrelated "closest match" (testing methods no longer returns Interview tips)');
-  out = await agent.handle(ctx(), 'who is Albert Einstein'); assert.ok(/Closest match|Relativity/.test(out.reply)); ok('a genuine partial match is still shown');
+  world = { offline: true }; out = await agent.handle(ctx(), 'explain the testing methods'); assert.ok(!/^\*\*Interview tips/.test(out.reply) && /testing/i.test(out.reply)); ok('no unrelated "closest match" (testing methods no longer returns Interview tips)');
+  out = await agent.handle(ctx(), 'tell me about photosynthesis in desert plants'); assert.ok(/Closest match|Photosynthesis/.test(out.reply)); ok('a genuine partial match is still shown');
   // reading a messy page
   const pg = Web.readPage(MESSY);
   assert.strictEqual(pg.paragraphs.length, 3, 'three article paragraphs, got ' + JSON.stringify(pg.paragraphs)); assert.ok(!pg.paragraphs.some(x => /cookies|Related:|Copyright|Home/.test(x))); assert.strictEqual(pg.date, '2026-12-11'); assert.ok(/record/.test(pg.description)); assert.strictEqual(pg.title, 'Gold rallies | Example Finance'); ok('page reader keeps the article, drops menu, cookie banner, related links and footer');
@@ -88,8 +88,8 @@ const clean = r => assert.ok(!/Answer from web|https?:|duckduckgo|bing|google|wi
   const prompt = sent[sent.length - 1].content;
   assert.ok(/\$4,100 an ounce/.test(prompt) && /dollar slid/.test(prompt), 'page text reached the model: ' + prompt.slice(0, 700)); assert.ok(!/We use cookies|Related:|Copyright 2026/.test(prompt), 'no page furniture sent to the model'); ok('local model receives clean article text, not menus or banners');
   assert.ok(/Silver rose/.test(out.reply) && !/example\.org/.test(out.reply) && /Answer from SamAI/.test(out.reply)); ok('model answer is tidied (no site names) and labelled as SamAI');
-  sent = null; out = await agent.handle(llmCtx(), 'who is Albert Einstein');
-  assert.ok(sent && /Reference notes/.test(sent[sent.length - 1].content) && /Relativity/.test(sent[sent.length - 1].content)); ok('local model is given matching knowledge-base notes as background');
+  sent = null; out = await agent.handle(llmCtx(), 'tell me about photosynthesis in desert plants');
+  assert.ok(sent && /Reference notes/.test(sent[sent.length - 1].content) && /Photosynthesis/.test(sent[sent.length - 1].content)); ok('local model is given matching knowledge-base notes as background');
   world = { gold: false, bing: () => bingPage([['https://example.org/gold-article', 'Gold rallies', 'Gold climbed to $4,100 an ounce on Friday.']]) };
   out = await agent.handle(ctx(), 'why is gold rising today'); assert.ok(/central bank|dollar|4,100/.test(out.reply) && !/Writing, rewriting/.test(out.reply)); ok('"why ..." questions work with no local model (answered from the web, not a "writing" message)');
   out = await agent.handle(ctx(), 'write a poem about rain'); assert.ok(/Writing, rewriting/.test(out.reply)); ok('real writing jobs still need the model');

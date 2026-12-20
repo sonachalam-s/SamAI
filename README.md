@@ -226,3 +226,21 @@ Each of these has a free tier at the time of writing (check their pricing pages)
 ## Layout
 
 Desktop: wide screens centre the chat and pages; mid-size screens (tablets) fold the sidebar to icons. Phone: a bottom bar with Assistant, Today, Tasks, Calendar and a More sheet (Mail, People, Notes, Knowledge, Automation, Settings, Sign out). Code in answers is shown in a scrollable block with a Copy button.
+
+## ChatGPT-style answers (hosted model)
+
+SamAI reads the web itself and, when a model is connected, writes the final answer from what it read (and from the last few messages of the chat). On a cloud host there is no local model, so connect a hosted one:
+
+1. Create an API key with a provider (Groq and OpenRouter have free tiers; limits change, check their pages).
+2. In Render → Environment add `LLM_PROVIDER=groq` (or `openrouter`, `openai`, `together`, `gemini`) and `LLM_API_KEY=<key>`. Optionally `LLM_MODEL=<model id>`.
+3. Redeploy. Settings → Model shows "Hosted model connected".
+
+Your questions and the web text SamAI gathered are sent to that provider. `LLM_CONTEXT` sets how many characters of web text go to the model (default 12000 hosted). Set `WEB_READER=jina` to read script-built pages through r.jina.ai (the page address is sent to that service).
+
+## Comparisons and code
+
+"differentiate between X and Y", "X vs Y" and "explain A and B" are answered side by side, from built-in knowledge (neural networks: ANN, CNN, RNN, LSTM, GRU and comparisons) or from the web. Capital-letter ANN/CNN/LSTM/GRU are expanded to their full names before searching. Code answers come in Python, JavaScript, Java, C and C++; for other languages SamAI says so and shows the closest one.
+
+## Built-in knowledge and the question test
+
+SamAI answers from about 190 built-in topics (computer science, databases, web, Python, machine learning, networking, security, maths, science, finance, general facts) before it uses a model or the web. Questions it has no entry for, or that need live data (news, prices, office holders), go to the web and the model. `node test/qa.test.js` asks 52 different questions and checks each answer; add your own lines to it.

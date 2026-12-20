@@ -143,8 +143,8 @@ function mkCtx(u, off) {
   const d = dataOf(u);
   const ctx = { uid: u.id, user: u, d, off: Number.isFinite(+off) ? +off : 0, perms: u.perms, root: DATA_DIR, save: () => store.save(), depth: 0 };
   if (llmOn(u)) {
-    ctx.llm = msgs => llm.chat(msgs, { model: (u.llm && u.llm.model) || llm.DEFAULT_MODEL });
-    if (llmParserOn(u)) ctx.llmParse = msgs => llm.chat(msgs, { model: llm.PARSER_MODEL || (u.llm && u.llm.model) || llm.DEFAULT_MODEL, temperature: 0, maxTokens: 80, timeout: 30000 });
+    ctx.llm = msgs => llm.chat(msgs, { model: (!llm.HOSTED && u.llm && u.llm.model) || llm.DEFAULT_MODEL });
+    if (llmParserOn(u)) ctx.llmParse = msgs => llm.chat(msgs, { model: llm.PARSER_MODEL || (!llm.HOSTED && u.llm && u.llm.model) || llm.DEFAULT_MODEL, temperature: 0, maxTokens: 80, timeout: 30000 });
   }
   if (u.smtp && u.smtp.host) ctx.sendMail = m => smtp.send({ ...u.smtp, pass: u.smtp.pass ? dec(u.smtp.pass) : '' }, m);
   if (u.imap && u.imap.host) ctx.syncMail = () => syncInbox(u);

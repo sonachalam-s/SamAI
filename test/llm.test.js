@@ -11,7 +11,7 @@ const srv = http.createServer((req, res) => {
 }).listen(0, '127.0.0.1', async () => {
   process.env.LLM_API = 'openai'; process.env.LLM_URL = 'http://127.0.0.1:' + srv.address().port;
   const llm = require('../lib/llm');
-  const st = await llm.status(true); assert.deepStrictEqual(st, { available: true, models: ['samai-model'], backend: 'openai' });
+  const st = await llm.status(true); assert.deepStrictEqual(st, { available: true, models: ['samai-model'], backend: 'openai', hosted: false, provider: '' });
   const out = await llm.chat([{ role: 'user', content: 'hi' }], { temperature: 0 }); assert.strictEqual(out, 'hello from samai-model t=0');
   await assert.rejects(() => llm.chat([{ role: 'user', content: 'x' }], { model: 'nope' }).then(() => { throw new Error('should have thrown'); }).catch(e => { if (/should have thrown/.test(e.message)) throw e; return Promise.reject(e); }), /./);
   srv.close(); console.log('  ok   openai-compatible backend (status, chat, errors)\n\nllm backend test passed'); process.exit(0);

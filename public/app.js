@@ -767,10 +767,10 @@ function llmCard() {
     par.addEventListener('change', () => mutate(async () => { const r = await api('/api/settings', 'POST', { llm: { enabled: on.checked, model: model.value, parser: par.checked } }); S.user = r.user; }));
     on.addEventListener('change', save);
     box.append(
-      h('div', { class: 'row' }, h('span', { class: 'pill ' + (st.available ? 'ok' : 'bad') }, st.available ? 'Model server running' : 'Model server not detected'), st.available ? h('span', { class: 'muted small' }, st.models.length ? st.models.length + ' model(s) installed' : 'No models installed yet') : null),
+      h('div', { class: 'row' }, h('span', { class: 'pill ' + (st.available ? 'ok' : 'bad') }, st.available ? (st.hosted ? 'Hosted model connected' + (st.provider ? ' · ' + st.provider : '') : 'Model server running') : 'Model server not detected'), st.available ? h('span', { class: 'muted small' }, st.models.length ? st.models.length + ' model(s) installed' : 'No models installed yet') : null),
       h('label', { class: 'switch' }, h('span', {}, h('b', {}, 'Use the SamAI model for open questions, writing and email polish'), h('div', { class: 'muted small' }, 'Actions (tasks, sending, files) are still done by SamAI’s own checked engine, never by the model. Model answers are labelled.')), on),
       h('label', { class: 'switch' }, h('span', {}, h('b', {}, 'Understand free-form requests'), h('div', { class: 'muted small' }, 'Lets the model rephrase messy requests (“I really should ring the dentist tomorrow”) into a command that SamAI’s engine checks and runs. It can never change permissions.')), par),
-      h('div', { class: 'row' }, h('div', { class: 'grow' }, h('label', {}, 'Model'), model, dl), h('button', { class: 'btn', onclick: save }, 'Save model')),
+      h('div', { class: 'row' }, st.hosted ? h('div', { class: 'grow muted small' }, 'Model: ', h('b', {}, st.defaultModel), ' (set by the server owner with LLM_MODEL)') : h('div', { class: 'grow' }, h('label', {}, 'Model'), model, dl), st.hosted ? null : h('button', { class: 'btn', onclick: save }, 'Save model')),
       !st.available ? h('div', { class: 'muted small', style: 'margin-top:10px' }, 'It is on by default, but no model server is running yet, so Sam answers from built-in knowledge and the web instead. Start your model server (see README) and it is picked up automatically. Turn the switch off to never use it.') : null);
   });
   return box;
