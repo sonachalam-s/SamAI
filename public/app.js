@@ -16,7 +16,7 @@ const ICONS = {
   chat: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z', sun: 'M12 4V2m0 20v-2M4 12H2m20 0h-2M5.6 5.6 4.2 4.2m15.6 15.6-1.4-1.4M18.4 5.6l1.4-1.4M4.2 19.8l1.4-1.4M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10z',
   check: 'M4 12l5 5L20 6', cal: 'M7 3v4m10-4v4M4 9h16M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z',
   mail: 'M4 6h16v12H4zM4 7l8 6 8-6', people: 'M16 20v-1a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v1M10 11a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM20 20v-1a3.5 3.5 0 0 0-2.5-3.3M16.5 4.2a3.5 3.5 0 0 1 0 6.6',
-  note: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', bolt: 'M13 2 4 14h7l-1 8 9-12h-7z',
+  note: 'M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h5', book: 'M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM5 17a3 3 0 0 1 3-3h11', bolt: 'M13 2 4 14h7l-1 8 9-12h-7z', grid: 'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z', out: 'M9 4H5v16h4M16 8l4 4-4 4M20 12H9',
   gear: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z',
   mic: 'M12 3a3 3 0 0 0-3 3v6a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3zM6 11a6 6 0 0 0 12 0M12 17v4', send: 'M4 12 20 4l-5 16-3-7z', brain: 'M9 4a3 3 0 0 0-3 3 3 3 0 0 0-2 5 3 3 0 0 0 2 5 3 3 0 0 0 6 1V4a3 3 0 0 0-3 0zM15 4a3 3 0 0 1 3 3 3 3 0 0 1 2 5 3 3 0 0 1-2 5 3 3 0 0 1-6 1',
   trash: 'M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3', plus: 'M12 5v14M5 12h14', play: 'M7 4v16l13-8z',
@@ -51,11 +51,20 @@ function inline(text) {
   if (last < text.length) out.push(text.slice(last)); return out;
 }
 function rich(text) {
-  const box = h('div'); let ul = null;
+  const box = h('div'); let ul = null, code = null, lang = '';
+  const flush = () => {
+    const src = code.join('\n'), pre = h('pre', { class: 'code' }, h('code', {}, src));
+    const bar = h('div', { class: 'codebar' }, h('span', {}, lang || 'code'), h('button', { type: 'button', class: 'copy', onclick: e => { const b = e.currentTarget; const done = () => { b.textContent = 'Copied'; setTimeout(() => { b.textContent = 'Copy'; }, 1500); }; try { navigator.clipboard.writeText(src).then(done, done); } catch { done(); } } }, 'Copy'));
+    box.append(h('div', { class: 'codeblock' }, bar, pre)); code = null;
+  };
   for (const line of String(text).split('\n')) {
+    const fence = /^\s*```\s*([\w+#-]*)\s*$/.exec(line);
+    if (code) { if (fence) flush(); else code.push(line); continue; }
+    if (fence) { ul = null; code = []; lang = fence[1]; continue; }
     if (/^\s*[•\-] /.test(line)) { if (!ul) { ul = h('ul'); box.append(ul); } ul.append(h('li', {}, inline(line.replace(/^\s*[•\-] /, '')))); }
     else { ul = null; box.append(line.trim() ? h('p', {}, inline(line)) : h('div', { style: 'height:6px' })); }
   }
+  if (code) flush();
   return box;
 }
 
@@ -229,10 +238,18 @@ function render() {
     shell = h('div', { class: 'shell' },
       h('nav', { class: 'side', 'aria-label': 'Main' }, h('div', { class: 'logo' }, h('img', { src: 'icon.svg', width: 30, height: 30, alt: '' }), 'SamAI'),
         h('div', { class: 'nav', id: 'nav' }), h('div', { class: 'me' }, h('span', { id: 'me-av' }), h('span', { id: 'me' }), h('button', { class: 'btn sm ghost', onclick: logout, title: 'Sign out' }, 'Sign out'))),
-      h('main', { class: 'main', id: 'main' }));
-    app.append(shell);
+      h('main', { class: 'main', id: 'main' }),
+      h('nav', { class: 'tabbar', id: 'tabbar', 'aria-label': 'Tabs' }));
+    app.append(shell, h('div', { class: 'sheet hide', id: 'sheet', role: 'dialog', 'aria-label': 'More' }));
   }
   const nav = $('#nav'); nav.replaceChildren(...NAV.map(([id, label, ic]) => h('button', { 'aria-current': S.view === id ? 'page' : null, onclick: () => { S.view = id; render(); } }, icon(ic), h('span', {}, label), h('span', { class: 'badge hide', id: 'b-' + id }))));
+  // phone layout: four main tabs, the rest live under "More"
+  const go = id => { S.view = id; $('#sheet').classList.add('hide'); render(); };
+  const MAIN = NAV.slice(0, 4), REST = NAV.slice(4), inRest = REST.some(x => x[0] === S.view);
+  $('#tabbar').replaceChildren(...MAIN.map(([id, label, ic]) => h('button', { 'aria-current': S.view === id ? 'page' : null, onclick: () => go(id) }, icon(ic), h('span', {}, label))),
+    h('button', { class: 'more', 'aria-current': inRest ? 'page' : null, 'aria-haspopup': 'dialog', onclick: () => $('#sheet').classList.toggle('hide') }, icon('grid'), h('span', {}, inRest ? (REST.find(x => x[0] === S.view) || [])[1].split(' ')[0] : 'More')));
+  $('#sheet').replaceChildren(...REST.map(([id, label, ic]) => h('button', { 'aria-current': S.view === id ? 'page' : null, onclick: () => go(id) }, icon(ic), h('span', {}, label))),
+    h('button', { class: 'out', onclick: () => { $('#sheet').classList.add('hide'); logout(); } }, icon('out'), h('span', {}, 'Sign out')));
   $('#me').textContent = S.user.name; $('#me-av').replaceChildren(SamUI.user(SamUI.idxOf(S.user), 32));
   const main = $('#main'); main.className = 'main' + (S.view === 'assistant' ? ' chatmain' : '');
   main.replaceChildren(VIEWS[S.view]());
@@ -318,7 +335,7 @@ function viewAssistant() {
   if (chatEl) return chatEl;
   const hdrSam = SamUI.sam(58), status = h('div', { class: 'status', id: 'sam-status' }, 'Ready');
   const feed = h('div', { class: 'feed', id: 'feed', role: 'log', 'aria-label': 'Conversation' });
-  const input = h('textarea', { id: 'cmd', rows: 1, placeholder: 'Ask or tell me anything…  (Enter to send)', 'aria-label': 'Message SamAI' });
+  const input = h('textarea', { id: 'cmd', rows: 1, placeholder: window.matchMedia('(max-width:600px)').matches ? 'Message Sam…' : 'Ask or tell me anything…  (Enter to send)', 'aria-label': 'Message SamAI' });
   const mic = SR ? h('button', { class: 'round', id: 'mic', title: 'Speak a command', 'aria-label': 'Speak a command', onclick: () => (recOn ? stopVoice() : startVoice(false)), 'aria-pressed': 'false' }, icon('mic')) : null;
   const send = h('button', { class: 'round primary', title: 'Send', 'aria-label': 'Send', onclick: () => ask() }, icon('send'));
   input.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); ask(); } });

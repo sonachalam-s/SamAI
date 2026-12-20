@@ -1,0 +1,16 @@
+'use strict';
+const assert = require('assert');
+const W = require('../lib/web');
+const Code = require('../lib/code');
+let n = 0; const ok = (c, m) => { assert(c, m); n++; };
+ok(W.tidyText('Testing , also known as beta testing , is done. [ 5 ] : 41–43') === 'Testing, also known as beta testing, is done.', 'citations');
+ok(!/ago/.test(W.tidyText('3 days ago · India won the match by five runs.')), 'date prefix');
+ok(W.isJunk('Track the current Gold price with the chart today.'), 'promo junk');
+ok(W.isJunk('The market moved higher after the report was released…'), 'cut-off junk');
+ok(!W.isJunk('Gold usually rises when the dollar weakens and investors look for safety.'), 'good sentence kept');
+const t = W.trimStory('India beat Australia in the final on Sunday evening. The captain praised the bowlers for the effort. In among the');
+ok(t.endsWith('effort.'), 'fragment dropped: ' + t);
+ok(W.trimStory('Something was said about the market and then it was cut off…') === '', 'cut-off story dropped'); ok(W.trimStory('Sensex jumps 500 points as IT stocks rally') === 'Sensex jumps 500 points as IT stocks rally', 'headline kept');
+ok(W.newsTopic('tell me present news in india') === 'india', 'present is not a topic word');
+ok(Code.match('give the python code for two sum problem'), 'code route');
+console.log(`quality test passed (${n})`);

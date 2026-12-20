@@ -215,3 +215,14 @@ Scraping search pages from a cloud address can be blocked at any time. For depen
 - `BRAVE_API_KEY` (brave.com/search/api).
 
 Each of these has a free tier at the time of writing (check their pricing pages). `/api/web/check` shows the commit that is running, which search key is set, and which sources answered.
+
+## Better answers
+
+- **Built-in code answers**: classic problems (two sum, palindrome, fibonacci, binary search, sorts, linked list, …) in Python, JavaScript, Java and C++ work with no model: "give the python code for two sum problem".
+- **Cleaner web answers**: citation marks, dates and page furniture are removed; news shows complete sentences only; a live price is followed by what is moving it.
+- **A real model on a cloud host** (Render has no local model): use any OpenAI-compatible hosted API. Data leaves your server, so check the provider's terms and free limits:
+  `LLM_API=openai`, `LLM_URL=https://api.groq.com/openai` (or `https://openrouter.ai/api`), `LLM_MODEL=<model id from the provider>`, `LLM_API_KEY=<your key>`.
+
+## Layout
+
+Desktop: wide screens centre the chat and pages; mid-size screens (tablets) fold the sidebar to icons. Phone: a bottom bar with Assistant, Today, Tasks, Calendar and a More sheet (Mail, People, Notes, Knowledge, Automation, Settings, Sign out). Code in answers is shown in a scrollable block with a Copy button.
